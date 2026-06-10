@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let parent = document.querySelector("body") ; 
+        let btn = document.createElement("button") ; 
+        btn.innerText = "button" ; 
+        let content = document.createElement("p") ;
+        // methode 1 : 
+        // btn.addEventListener("click" , ()=> content.textContent = "Bonjour Nora !") ;
+
+        // methode 2 : 
+        // btn.setAttribute("onclick" , "afficher()")
+        // function afficher(){
+        //     content.textContent = "Bonjour Nora !" ;
+        // }
+        
+        // methode 3 : 
+        btn.onclick = () => {content.textContent = "Bonjour Nora !"} ;
+        parent.append(btn) ;
+        parent.append(content) ; 
+
+    </script>
+</body>
+</html>

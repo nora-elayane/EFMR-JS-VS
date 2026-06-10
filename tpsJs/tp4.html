@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" id="text" placeholder="comment..." >
+    <button onclick="analyser()">submit</button>
+    <div id="cart">
+
+    </div>
+    <script>
+            function analyser(){
+                let t = document.getElementById("text") ; 
+                let parent = document.getElementById("cart") ; 
+                parent.innerHTML = "" ;
+                let long = t.value.length ;
+                let mots = (t.value.split(" ")).length ; 
+                let premierCar = t.value[0];  
+                let dernierCar = t.value[t.value.length-1] ; 
+                let info = [t.value , long , mots , premierCar , dernierCar ]
+                for(let i of info){
+                    let elem = document.createElement("p") ; 
+                    elem.textContent = i ; 
+                parent.append(elem);
+                }
+
+
+            }
+    </script>
+</body>
+</html>

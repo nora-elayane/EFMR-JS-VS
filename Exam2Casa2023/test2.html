@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        class Personne{
+            #id ;
+            constructor(id , nom , age){
+                this.#id = id ;
+                this.nom = nom ; 
+                this.age = age ; 
+
+            }
+            getId(){
+                return this.#id ; 
+            }
+            sePresenter(){
+                return "Bonjour , je m'appelle " + this.nom + " et j'ai " + this.age + " ans." ; 
+            }
+        }
+        class Stagiaire extends Personne{
+            constructor(id , nom , age , filiere , notes = [] ){
+                    super(id , nom , age) ; 
+                    this.filiere = filiere ;
+                    this.notes = notes ;
+            }
+            ajouterNote(note){
+                if( 0 <= note && note <=20 ){
+                    this.notes.push(note) ; 
+                }else{
+                    console.log("erreur") ; 
+                }
+            }
+            calculerMoyenne(){
+                if(this.notes.length == 0){
+                    return 0 ;
+                }else{
+                    return (this.notes.reduce((a , b)=> a + b ,0))/this.notes.length ;
+                }
+            }
+            sePresenter(){
+                return "Bonjour e suis Stagiaire , je m'appelle " + this.nom + " et j'ai " + this.age + " ans , mon filiere est : " + this.filiere   ; 
+            }
+        }
+        let listeStagiaires = [] ; 
+        function inscrireStagiaire(stagiaire){
+            if(stagiaire instanceof Stagiaire){
+                listeStagiaires.push(stagiaire);
+                console.log("nouveau Instance de Stagiaire ! ")
+            }
+        }
+        let s1 = new Stagiaire("id1" , "Nora" , 22 , "DEV" , [20 , 19 , 18]) ;
+        let s2 = new Stagiaire("id2" , "ADAM" , 15 , "College" , [18 , 15 , 18]) ; 
+        let s3 = new Stagiaire("id3" , "ZIAD" , 8 , "ecole" , [16 , 17 , 18]) ; 
+        console.log(s1.sePresenter()) ;
+        console.log(s2.sePresenter()) ;
+        console.log(s3.sePresenter()) ;
+        console.log(s1.calculerMoyenne()) ;
+        console.log(s2.calculerMoyenne()) ;
+        console.log(s3.calculerMoyenne()) ;
+        inscrireStagiaire(s1);
+        inscrireStagiaire(s2);
+        inscrireStagiaire(s3);
+        console.log(listeStagiaires);
+
+
+
+
+
+    </script>
+</body>
+</html>

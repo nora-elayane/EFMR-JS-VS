@@ -1,0 +1,65 @@
+<!-- Exercice3 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Calculatrice:</h1>
+    <label for="">Nombre 1 :</label>
+    <input type="number"  id="n1" > <br> <br> 
+    <label for="">Operation:</label>
+    <select  id="op">
+        <option value="+">+</option>
+        <option value="-">-</option>
+        <option value="*">x</option>
+        <option value="/">/</option>
+    </select> <br> <br> 
+    <label for="">Nombre 2 :</label>
+    <input type="number"  id="n2" > <br> <br> 
+    <button onclick="calculer()">Calculer</button>
+    <button onclick="nouveau()">Nouveau</button>
+    <button onclick="fermer()">Fermer</button><br> <br> 
+    <label for="res">Resultat</label>
+    <input type="text" id="res" readonly>
+    <script>
+        function calculer(){
+            let nb1 = document.getElementById("n1").value ;
+            let nb2 = document.getElementById("n2").value ;
+            let op = document.getElementById("op").value ; 
+            let resu ; 
+            switch (op) {
+                case "+":
+                     resu = +nb1 + +nb2 ; 
+                    break;
+                case "-":
+                     resu = +nb1 - +nb2 ; 
+                    break;
+                case "*":
+                     resu = +nb1 * +nb2 ; 
+                    break;
+                case "/":
+                     resu = Math.floor(+nb1 / +nb2) ; 
+                    break;
+                default:
+                    break;
+            }
+            let res = document.getElementById("res") ; 
+            res.value = resu ; 
+        }
+        function nouveau() {
+            document.getElementById("n1").value = "" ;
+            document.getElementById("n2").value = "" ;
+            document.getElementById("res").value = "" ; 
+            document.getElementById("op").value = "+" ;
+
+        }
+        function fermer(){
+            window.close()
+        }
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .selec{
+            background-color : green ; 
+        }
+    </style>
+</head>
+<body>
+    <h1>Gestionnaire de taches</h1>
+    <input type="text" placeholder="ajouter une tache" id="tache" >
+    <button onclick="ajouter()">ajouter</button>
+    <button onclick="supprimer()">supprimer</button>
+    <div id="taches">
+
+    </div>
+    <script>
+        function ajouter(){
+        let parent = document.querySelector("#taches")
+            let t = document.querySelector("#tache").value ; 
+            let elem = document.createElement("p") ;
+            elem.addEventListener("click" , ()=> elem.classList.toggle("selec")) 
+            elem.textContent = t ; 
+            parent.append(elem) ;
+            document.querySelector("#tache").value = "" ; 
+
+        }
+        function supprimer(){
+        let ch = document.querySelectorAll(".selec")
+            for(let i of ch){
+                    i.remove();
+            }
+        }
+    </script>
+</body>
+</html>

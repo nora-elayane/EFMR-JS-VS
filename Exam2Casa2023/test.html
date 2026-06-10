@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <script>
+        // const etudiant = {
+        //     nom:"Nora" , 
+        //     age:22 , 
+        //     ville:"Beni Mellal"
+        // };
+        // delete etudiant.ville ; 
+        // console.log(etudiant.nom) ; 
+        // console.log(etudiant.age) ; 
+        // console.log(etudiant.ville) ; 
+        // etudiant.email = "nora@gmail.com" ;
+        // console.log(etudiant.email) ; 
+
+        // class Employe{
+        //     // let nom ; 
+        //     // let salaire ;
+        //     constructor(nom , salaire){
+        //         this.nom = nom ; 
+        //         this.salaire = salaire
+        //     }
+        //     afficher(){
+        //         console.log(this.nom + " " + this.salaire)
+        //     }
+        //     augmenterSalaire(){
+        //         return this.salaire += 1000 ; 
+        //     }
+        // }
+        // let e1 = new Employe("Nora" , 20000) ; 
+        // e1.afficher() ;
+        // console.log(e1.augmenterSalaire()) ;
+
+        function chargerDonnes(){
+            let pro = new Promise((resolve)=> {
+                setTimeout(() => {
+                    resolve("Données chargée") ; 
+                }, 3000);
+            }).then((message) => {
+                console.log(message) ;
+            });
+        }
+        chargerDonnes() ;
+
+        async function chargerDonnes(){
+            
+        }
+    </script>
+</body>
+</html>

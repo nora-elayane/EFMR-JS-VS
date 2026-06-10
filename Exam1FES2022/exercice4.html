@@ -1,0 +1,60 @@
+<!-- Exercice4 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Inscription</h1>
+
+    <form action="">
+    <label >Nom et Prénom *: </label>
+    <input type="text" id="nom"> <br> <br>
+    <label >CIN *: </label>
+    <input type="text" id="cin"> <br> <br>
+    <label >Adresse e-mail *: </label>
+    <input type="text" id="email"> <br> <br>
+    <label >Niveau :</label><br> <br>
+    <input type="radio" name="niveau" id="sec" value="secondaire" checked> 
+    <label >Secondaire</label>
+    <input type="radio" name="niveau" id="uni" value="universitaire"> 
+    <label >Universitaire</label>
+    <input type="radio" name="niveau" id="autre" value="autre"> 
+    <label >Autre</label> <br> <br>
+    <label >Modules de formation :</label>
+    <select  id="op" multiple>
+        <option value="bureautique">Bureautique</option>
+        <option value="SE et Réseaux info">SE et Réseaux info</option>
+        <option value="TIC">TIC</option>
+    </select> <br> <br>
+    (*) champs obligatoire
+        <button type="submit">Envoyer</button>
+        <button type="reset">Annuler</button>
+        </form>
+    <script>
+        let btn = document.querySelector("[type='submit']") ;
+        btn.addEventListener("click" , function verif_stagiaire(e){
+            let nom = document.getElementById("nom").value.trim() ;
+            let cin = document.getElementById("cin").value.trim() ;
+            let email = document.getElementById("email").value.trim() ;
+            if(nom == "" || cin == "" || email == ""){
+                e.preventDefault() ;
+                alert("nom prenom cin et adresse email obligatoire !!") ;
+            }
+            let rejcin = /^[0-9]{8}$/ ; 
+            if(!rejcin.test(cin)){
+                e.preventDefault() ;
+                alert("cin contient que 8 chiffres !!") ;
+            }
+            if(!email.search("@")){
+                e.preventDefault() ;
+                alert("email incorect !!") ;
+            }
+            alert("Inscription achevée!!")
+        });
+        
+    </script>
+</body>
+</html>

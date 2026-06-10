@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<body>
+    <input type="text" placeholder="nom" id="nom">
+    <input type="text" placeholder="prenom" id="prenom">
+    <input type="text" placeholder="telephone" id="tele">
+    <input type="email" placeholder="email" id="email">
+    <input type="date" placeholder="date" id="date">
+    <button onclick="analyser()">Envoyer</button>
+    <table id="pers" border>
+        <thead>
+            <th>Nom</th>
+            <th>PrnNom</th>
+            <th>telephone</th>
+            <th>email</th>
+            <th>Date de naissance </th>
+            <th>Nom Complet</th>
+            <th>nombre de Caracteres</th>
+            <th>Age</th>
+        </thead>
+        <tbody id="tb">
+
+        </tbody>
+    </table>
+
+
+    <script>
+        let pers = [] ; 
+        function analyser(){
+            let nom = document.querySelector("#nom").value ; 
+            let prenom = document.querySelector("#prenom").value ; 
+            let tele = document.querySelector("#tele").value ;
+            let email = document.querySelector("#email").value ; 
+            let date = document.querySelector("#date").value ; 
+            let nomComplet = nom + " " + prenom ;
+            let nombreCaracteres = nomComplet.length ;
+            let dateAc = new Date() ; 
+            let dateNaissance= new Date(date) ; 
+            let age = dateAc - dateNaissance ; 
+            age = Math.floor(age / (1000 * 60 * 60 * 24 * 365)) ;
+            let regEmail = /^[^@][A-Za-z.0-9]+@[A-Za-z]{3,6}\.[A-Za-z]{2,5}$/ ;
+            let regtele = /^(06|07)[0-9]{8}$/ ;
+            let valide = false ; 
+            if(regEmail.test(email) && regtele.test(tele)){
+                valide = true ; 
+            }
+            if(valide){
+                pers.push([nom , prenom , tele , email , date , nomComplet , nombreCaracteres, age ])
+            }else{
+                console.log("not valide")
+            }
+            afficherPers() ;
+        }
+        function afficherPers(){
+            tb.innerHTML = "" ; 
+            for(let i of pers){
+                tb.innerHTML +=  `<tr><td>${i[0]}</td><td>${i[1]}</td><td>${i[2]}</td><td>${i[3]}</td><td>${i[4]}</td><td>${i[5]}</td><td>${i[6]}</td><td>${i[7]}</td></tr>`
+            }
+        }
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+
+<!-- Exercice2 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+//question 1 : 
+let nb = prompt("donner un nombre de jours");
+let anne = Math.floor(nb / 365);
+let rest = nb % 365;
+let semaines = Math.floor(rest / 7);
+let jours = rest % 7;
+console.log(anne + " années , " + semaines + " semaines " + jours + "jours");
+// 2 : 
+let chaine = "hello;my;name;is;nora";
+function remplacer(ch){
+       console.log(ch.replace(/;/g , "#") ) ; 
+}
+remplacer(chaine) ; 
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+1 - Expliquer la différence entre JavaScript et Java ?
+javascript est un language de programmation intérprété exécuté coté client concu pour le developement web pour rendre des pages web interactives alors que java est une autre chose il est concu pour les entreprises et les programmes les plus sécurisé .
+2- Quel est la différence entre clearTimout et clearInterval ?
+clearTimeout est utilisé pour ecraser setimeout alors que clearInterval est utilisé pour ecraser setinterval
+3- Comment créer et manipuler des objets JSON en javascript ?
+les fichier Json on l'extension .json et le contenu est se form d'objet des clés "strings " et les valeurs , on peut manipuler json on utilisant des methodes en js 
+JSON.stringify   objet -- json
+JSON.parse -- json -- objet
+4- Quelle est la différence entre les opérateurs ==  et === en javascript ? 
+== pour verifier l'egalité de valeurs
+=== pour verifier l'egalité de valeures et aussi le types des variables .

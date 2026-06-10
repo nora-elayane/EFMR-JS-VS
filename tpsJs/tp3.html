@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+        <input  onkeydown="valider()" type="text" id="nom" placeholder="votre nom ">
+        <input type="text" id="tele" onkeyup="validertele()" placeholder="Votre numero de telephone">
+        <input type="text" id="cin" onkeyup="validercin()" placeholder="Votre numero de Cin">
+        <input type="text" id="email" onkeyup="valideremail()" placeholder="Votre Email">
+        <input type="text" id="pass" onkeyup="validerpass()" placeholder="Votre Password">
+
+
+    <script>
+        function valider(){
+        let nomp = document.getElementById("nom") ; 
+        v = nomp.value ;
+            regex = /^[A-Za-z]{3,}$/ ; 
+            if(regex.test(v)){
+                 nomp.style.backgroundColor = "green" ;
+            }else{
+                nomp.style.backgroundColor = "red" ; 
+            }
+        }
+        function validertele(){
+            let v = document.getElementById("tele") ; 
+            let reg = /^(06|07)\d{8}$/ ; 
+            if(reg.test(v.value)){
+                 v.style.backgroundColor = "green" ;
+            }else{
+                 v.style.backgroundColor = "red" ;
+
+            }
+        }
+        function validercin(){
+            let v = document.getElementById("cin") ; 
+            let reg = /^[A-Z]{1,2}\d{5,9}$/ ; 
+            if(reg.test(v.value)){
+                 v.style.backgroundColor = "green" ;
+            }else{
+                 v.style.backgroundColor = "red" ;
+
+            }
+        }
+        function valideremail(){
+            let v = document.getElementById("email") ; 
+            let reg = /^[^@][A-Za-z]+[0-9]+@[A-Za-z]{2,5}\.[A-Za-z]{2,5}$/ ; 
+            if(reg.test(v.value)){
+                 v.style.backgroundColor = "green" ;
+            }else{
+                 v.style.backgroundColor = "red" ;
+
+            }
+        }
+        function validerpass(){
+            let v = document.getElementById("pass") ; 
+            let reg = /^(?=.*[A-Z])(?=.*[a-z])(?=.*\d).{8,}$/ ; 
+            if(reg.test(v.value)){
+                 v.style.backgroundColor = "green" ;
+            }else{
+                 v.style.backgroundColor = "red" ;
+
+            }
+        }
+
+    </script>
+</body>
+</html>

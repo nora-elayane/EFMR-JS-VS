@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1 id="h"></h1>
+    <script>
+        // dates
+        // Horloge en temps reel : 
+        // setInterval(() => {
+        // let d =  new Date()  ;
+        // h.textContent = d.getHours()+":"+d.getMinutes()+":"+d.getSeconds() ;
+        // }, 1000);
+        // date du jour : 
+        // let d = new Date() ; 
+        // console.log("le jour : "  + d.getDate()) ; 
+        // console.log("le mois : "  + (d.getMonth()+1)) ; 
+        // console.log("l'annee : "  + d.getFullYear()) ; 
+        // console.log("l'heure : "  + d.getHours()) ; 
+        // console.log("minutes : "  + d.getMinutes()) ; 
+        // console.log("secondes :"  + d.getSeconds()) ; 
+        //cacule de l'age : 
+        // let  reg = /^[0-9]{4}-[0-9]{1,2}-[0-9]{1,2}$/ ;
+        // let date  ; 
+        // do{
+        //  date = prompt("donner la date de naissance year-month-day")
+
+        // }while(!reg.test(date))
+        // let d = new Date(date) ;
+        // let ac = new Date() ; 
+        // let age = ac.getFullYear() - d.getFullYear() 
+        // let m = ac.getMonth() - d.getMonth() ;
+        // if(m < 0 ||  (m=== 0 && ac.getDate() < d.getDate())){
+        //     age-- ; 
+        // }
+        // console.log(age);
+        // Compte a rebbours examen
+        let dateExam =  new Date(2026,06,09) ;
+        let dateAc = new Date() ; 
+        let mois = dateExam.getMonth() - dateAc.getMonth() ; 
+        let jours = dateExam.getDate() - dateAc.getDate() ; 
+        if(mois > 0){
+            js = mois * 30 ; 
+        }
+        console.log("le nombre de jour resté est : " + (js+ jours)) ;
+
+
+
+    </script>
+</body>
+</html>
